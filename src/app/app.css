@@ -1,0 +1,62 @@
+.app-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 24rem);
+  gap: 1rem;
+  min-height: 100vh;
+  padding: 1rem;
+  box-sizing: border-box;
+  background: #0d1117;
+  color: #e6edf3;
+}
+
+.content-pane {
+  min-width: 0;
+  border: 1px solid #30363d;
+  border-radius: 0.5rem;
+  background: #161b22;
+  padding: 0.75rem;
+}
+
+.component-tabs {
+  display: inline-flex;
+  gap: 0.375rem;
+  padding: 0.25rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid #30363d;
+  border-radius: 0.625rem;
+  background: #0d1117;
+}
+
+.tab-link {
+  color: #9da7b3;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.45rem;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.tab-link:hover {
+  color: #e6edf3;
+  background: #1f2937;
+}
+
+.tab-link-active {
+  color: #e6edf3;
+  background: #2563eb;
+}
+
+.log-pane {
+  border: 1px solid #30363d;
+  border-radius: 0.5rem;
+  background: #161b22;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.log-pane app-logging-panel {
+  display: block;
+}

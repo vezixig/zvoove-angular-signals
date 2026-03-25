@@ -1,0 +1,23 @@
+<main class="app-layout">
+  <section class="content-pane" aria-label="Application content">
+    <nav class="component-tabs" aria-label="Example component tabs">
+      <a
+        routerLink="/"
+        [routerLinkActiveOptions]="{ exact: true }"
+        routerLinkActive="tab-link-active"
+        class="tab-link"
+      >
+        Normal
+      </a>
+      <a routerLink="/sample-signals" routerLinkActive="tab-link-active" class="tab-link">
+        Signals
+      </a>
+    </nav>
+
+    <router-outlet />
+  </section>
+
+  <aside class="log-pane" aria-label="Application log output">
+    <app-logging-panel />
+  </aside>
+</main>

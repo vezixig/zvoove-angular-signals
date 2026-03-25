@@ -1,0 +1,22 @@
+<header class="logging-header">
+  <h2 class="logging-title">Log Output</h2>
+  <button class="clear-button" type="button" [disabled]="!hasEntries()" (click)="clear()">
+    Clear
+  </button>
+</header>
+
+<div class="log-list" role="log" aria-live="polite">
+  @if (!hasEntries()) {
+    <p class="log-empty">No log entries yet.</p>
+  } @else {
+    @for (entry of entries(); track entry.id) {
+      <div class="log-entry">
+        <span class="entry-time">{{ entry.timestamp | date: 'HH:mm:ss.SSS' }}</span>
+        <span class="entry-level" [class]="'entry-level level-' + entry.level">
+          {{ entry.level.toUpperCase() }}
+        </span>
+        <span class="entry-message">{{ entry.message }}</span>
+      </div>
+    }
+  }
+</div>

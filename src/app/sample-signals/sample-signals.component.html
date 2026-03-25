@@ -1,0 +1,51 @@
+<section class="sample-page">
+  <header class="sample-header">
+    <h1>Cat Care Kit Builder</h1>
+    <p>Build your purr-fect setup with Signals API</p>
+  </header>
+
+  <div class="name-section">
+    <label for="customer-name">Cat Parent Name</label>
+    <input
+      id="customer-name"
+      type="text"
+      [(ngModel)]="userAlias"
+    />
+  </div>
+
+  <section class="products-grid">
+    @for (product of products(); track product.id) {
+      <article class="product-card">
+      <h2>{{ product.name }}</h2>
+      <p class="price">{{ product.price }} treats</p>
+
+      <div class="amount-controls">
+        <button type="button" (click)="decreaseAmount(product.id)">-</button>
+        <input
+          type="number"
+          min="0"
+          [value]="product.amount"
+          (input)="onAmountInput(product.id, $any($event.target).value)"
+        />
+        <button type="button" (click)="increaseAmount(product.id)">+</button>
+      </div>
+      </article>
+    }
+  </section>
+
+  <section class="total-section">
+    <p><strong>Cat Parent:</strong> {{ displayName() }}</p>
+    <p><strong>Kit Total:</strong> {{ total() }} treats</p>
+    <div class="adjusted-total-field">
+      <label for="adjusted-total"><strong>Adjusted Treats:</strong></label>
+      <input
+        id="adjusted-total"
+        type="number"
+        min="0"
+        [(ngModel)]="adjustedTotal"
+      />
+      <span>treats</span>
+    </div>
+    <p><strong>Final Total:</strong> {{ adjustedTotal() }} treats</p>
+  </section>
+</section>
